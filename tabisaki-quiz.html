@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#143f37">
+<meta name="description" content="名物や名所から都道府県を当てる、1周6問の旅クイズ。"><title>旅先あて便</title>
+<style>
+:root{color-scheme:light;--ink:#192f2b;--green:#143f37;--light:#e5eee7;--paper:#faf8ef;--line:#d8ded3;--red:#8b392e;--orange:#f7d78b;--mute:#445950;font:100%/1.6 system-ui,-apple-system,sans-serif;background:#e9efe8;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}.mast{background:var(--green);color:white;padding:0 1rem}.mast>div{max-width:43rem;margin:auto;display:flex;gap:1rem;align-items:center;justify-content:space-between;min-height:3.5rem}.brand{font-weight:800;letter-spacing:.08em}.edition{color:#c2dfd2;font-size:.875rem}main{max-width:45rem;margin:auto;padding:clamp(.85rem,4vw,2rem) 1rem 3rem}.hero,.ticket,.foot{border-radius:1.25rem}.hero,.ticket{border:1px solid var(--line);background:var(--paper);overflow:hidden;box-shadow:0 .3rem 0 #d3ded6}.hero{display:grid;grid-template-columns:minmax(0,1fr) auto}.hero-copy{padding:clamp(1rem,4vw,2.3rem)}.art{width:clamp(4.5rem,23vw,10rem);align-self:stretch;background:#dce9dc;display:grid;place-items:center;border-left:1px dashed #92aa99}.art svg{width:86%;max-width:9rem}.eyebrow{margin:0;color:var(--mute);font-size:.875rem;letter-spacing:.07em;font-weight:750}h1,h2,h3,p{margin:0}h1{font-weight:900;letter-spacing:.03em;font-size:clamp(1.75rem,5.8vw,3rem);margin:.25rem 0 .5rem;line-height:1.22}h2{font-size:clamp(1.35rem,4.7vw,2rem);line-height:1.4;margin:.2rem 0 .65rem}h3{font-size:1.06rem;margin:0 0 .35rem}.lede{font-size:clamp(1rem,3.5vw,1.12rem);line-height:1.6;max-width:26em}.controls{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.controls button{flex:1 1 10rem}.primary,.secondary,.option{font:inherit;font-weight:750;padding:.67rem .85rem;border-radius:.68rem;min-height:48px;cursor:pointer}.primary{background:var(--green);color:white;border:1px solid var(--green)}.secondary,.option{background:white;color:var(--ink);border:1px solid #a4b6ab}.secondary:hover,.option:hover{border-color:var(--green);background:#f1f8f2}.option[aria-disabled=true]{cursor:default}.option.correct{border:2px solid #30644d;background:#dfefe3;color:#142f23}.option.wrong{border:2px solid #9d473c;background:#faeae2;color:#642921}.option .mark{margin-left:.25rem}.primary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #a65311;outline-offset:3px}.board{margin-top:1.2rem}.ticket{padding:clamp(1rem,4vw,1.8rem)}.progress{display:flex;gap:.7rem;align-items:center;justify-content:space-between;font-weight:800;font-variant-numeric:tabular-nums;margin-bottom:.4rem}.rail{display:flex;gap:.3rem;margin-bottom:.85rem}.rail span{height:.42rem;flex:1;background:#dce3da;border-radius:1rem}.rail span[data-mark="win"]{background:#38694d}.rail span[data-mark="miss"]{background:#ad5445}.rail span[data-mark="active"]{background:#db9b38}.clue{font-weight:850;line-height:1.45;font-size:clamp(1.25rem,4.8vw,1.88rem);margin:.25rem 0 .6rem}.hintarea{min-height:3.2rem;margin:.65rem 0 .35rem}.hintline{border-left:4px solid #ba7b28;padding:.42rem .7rem;background:#fff0cb}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.54rem;margin:.8rem 0 .4rem}.option{text-align:left;overflow-wrap:anywhere}.feedback{margin-top:.8rem;padding:.75rem .85rem;border-radius:.75rem;background:var(--light);border:1px solid var(--line)}.feedback.miss{background:#faede3}.feedback strong{display:block;margin-bottom:.15rem}.foot{margin-top:1.25rem;font-size:.9rem;color:var(--mute);display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:space-between}.foot a{color:var(--green);font-weight:700}.stamp-row{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 .7rem}.stamp{border:1px dashed #477364;background:#edf3e7;border-radius:.6rem;padding:.2rem .55rem;font-weight:750}.score{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.55rem 0 .85rem}.score span{padding:.35rem .65rem;background:#e5eee7;border-radius:.55rem}.score b{font-size:1.25rem}.small{font-size:.875rem;color:var(--mute)}.reviewlist{margin:.4rem 0 .9rem;padding-left:1.3em}.reviewlist li+li{margin-top:.42rem}[hidden]{display:none!important}:focus{scroll-margin-top:1rem}
+@media(max-width:380px){main{padding-inline:.7rem}.option{padding-inline:.6rem}.mast{padding-inline:.7rem}}@media(prefers-reduced-motion:no-preference){.feedback{animation:appear .17s ease-out}@keyframes appear{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="mast"><div><span class="brand">旅先あて便</span><span class="edition">地図のじかんの姉妹ゲーム</span></div></header>
+<main>
+<section class="hero" id="home"><div class="hero-copy"><p class="eyebrow">日本の名物・名所クイズ</p><h1 id="home-title" tabindex="-1">次の旅先は、何県？</h1><p class="lede">雪の壁、砂丘、海に立つ鳥居。ヒントから旅先を当てて、旅のスタンプを集めよう。</p><div class="controls"><button class="primary" id="start">6問の旅をはじめる</button></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 128 128" fill="none"><rect x="15" y="20" width="98" height="88" rx="13" fill="#faf8ef" stroke="#487060" stroke-width="2.5" transform="rotate(-6 64 64)"/><path d="M22 80 47 46 62 65 81 37 107 80H22Z" fill="#477c66"/><path d="m38 58 9-12 9 12-9-3-9 3Zm33-8 10-13 10 15-11-5-9 3Z" fill="#faf8ef"/><circle cx="39" cy="41" r="7" fill="#ecaa44"/><path d="M31 90h61m-53 7h31" stroke="#a45742" stroke-width="2.5" stroke-linecap="round"/></svg></div></section>
+<section class="board" id="board" aria-label="旅クイズ"><section class="ticket" id="passport"><h2>旅のスタンプ帳</h2><p id="collection" class="lede"></p><div id="stamps" class="stamp-row"></div><p class="small">スタンプはこのブラウザに保存されます。</p></section></section>
+<footer class="foot"><a href="https://auggie-doggie.github.io/web-games/map-quiz/">地図のじかんで位置を復習</a><span>1周 約2分・時間制限なし</span></footer>
+</main>
+<script>
+'use strict';
+const bank=[
+ ['北海道','雪まつりで知られる札幌がある。','旭山動物園がある旭川も、この旅先。',['青森県','長野県','岩手県'],'札幌市も旭川市も北海道。北海道は47都道府県のうち、唯一「道」がつきます。'],
+ ['青森県','夏、巨大な灯籠が街をねり歩く「ねぶた祭」。','本州のいちばん北。津軽海峡の向こうは北海道。',['秋田県','岩手県','山形県'],'「青森ねぶた祭」は青森市。秋田市の夏祭りは「竿燈まつり」です。'],
+ ['岩手県','一口ずつ、小さなお椀で食べるわんこそば。','盛岡が県庁所在地。',['青森県','秋田県','宮城県'],'岩手県の盛岡や花巻は、わんこそばで知られています。'],
+ ['宮城県','松の茂る大小の島々。日本三景の「松島」。','仙台の牛たんも、この県の名物。',['岩手県','山形県','福島県'],'宮城県の松島は、京都府の天橋立、広島県の宮島と並ぶ日本三景です。'],
+ ['栃木県','陽明門や「見ざる、聞かざる、言わざる」で知られる日光東照宮。','県庁所在地の宇都宮は餃子で有名。',['群馬県','茨城県','埼玉県'],'日光市と宇都宮市はどちらも栃木県。栃木県に海はありません。'],
+ ['神奈川県','鎌倉の大仏を見に行く。','横浜中華街や箱根もこの県。',['千葉県','静岡県','東京都'],'鎌倉・横浜・箱根は神奈川県。県庁所在地は横浜市です。'],
+ ['富山県','春、立山の道の両側にそびえる「雪の大谷」。','海ではホタルイカ、山では立山連峰。',['石川県','長野県','新潟県'],'雪の大谷は立山黒部アルペンルートの富山県側、室堂の近くにあります。'],
+ ['石川県','池や曲水をめぐる、日本三名園の一つ「兼六園」。','金沢のひがし茶屋街も同じ旅先。',['富山県','福井県','新潟県'],'兼六園は石川県金沢市。金沢は石川県の県庁所在地です。'],
+ ['長野県','国宝の松本城へ。黒い天守が目印。','善光寺のある長野市も、この県。',['山梨県','岐阜県','群馬県'],'長野県には松本市と長野市があり、県庁があるのは長野市です。'],
+ ['岐阜県','急な屋根の合掌造りが並ぶ、世界遺産・白川郷。','飛騨高山や下呂温泉も、この県。',['富山県','石川県','長野県'],'白川郷は岐阜県。世界遺産名に並ぶ五箇山はお隣の富山県です。'],
+ ['愛知県','金のしゃちほこで知られる名古屋城。','味噌カツやひつまぶしが有名な名古屋へ。',['岐阜県','三重県','静岡県'],'名古屋市は愛知県の県庁所在地。名古屋城の金しゃちは対になっています。'],
+ ['三重県','伊勢神宮にお参りして、伊勢の町へ。','鳥羽や志摩もこの県。県庁所在地は津。',['愛知県','和歌山県','奈良県'],'伊勢市・鳥羽市・志摩市は三重県。県庁は伊勢市ではなく津市にあります。'],
+ ['奈良県','東大寺の大仏と、奈良公園の鹿。','古い都「平城京」が置かれた場所。',['京都府','滋賀県','和歌山県'],'平城京は今の奈良市を中心とした都。京都に置かれた都は平安京です。'],
+ ['鳥取県','日本海のそば、大きな砂丘を歩く。','「砂の美術館」がある砂丘はどこ？',['島根県','岡山県','兵庫県'],'鳥取砂丘は鳥取市。島根県と鳥取県は日本海側で隣り合っています。'],
+ ['島根県','縁結びで知られる出雲大社へ。','松江城と宍道湖もこの県。',['鳥取県','広島県','山口県'],'出雲大社は島根県出雲市。松江は県庁所在地です。'],
+ ['広島県','海に立つ大鳥居。宮島の厳島神社へ。','お好み焼きや、原爆ドームでも知られる県。',['岡山県','香川県','山口県'],'厳島神社は広島県廿日市市。神社がある島は宮島（厳島）です。'],
+ ['香川県','コシのある讃岐うどんを食べに行く。','高松から小豆島へ船で渡れる。',['愛媛県','徳島県','高知県'],'「讃岐」は香川県にあたる昔の国の名前。小豆島も香川県です。'],
+ ['愛媛県','長い歴史で知られる道後温泉。','松山城や、みかんでも知られる。',['香川県','高知県','徳島県'],'道後温泉は愛媛県松山市。松山市は愛媛県の県庁所在地です。'],
+ ['佐賀県','有田焼の器を探す、陶磁器の旅。','伊万里や唐津も同じ県。',['長崎県','福岡県','熊本県'],'有田町・伊万里市・唐津市はいずれも佐賀県にあります。'],
+ ['長崎県','かつてオランダとの貿易の窓口だった出島。','ちゃんぽんやカステラも名物。',['佐賀県','福岡県','大分県'],'出島があるのは長崎県長崎市。江戸時代、出島にはオランダ商館が置かれました。'],
+ ['熊本県','大きなカルデラで知られる阿蘇。','黒い天守と石垣の熊本城へ。',['大分県','宮崎県','鹿児島県'],'阿蘇は熊本県。カルデラは火山の活動でできた大きなくぼ地です。'],
+ ['鹿児島県','市街地の向こう、錦江湾に浮かぶように見える桜島。','屋久島や奄美大島も同じ県。',['宮崎県','熊本県','沖縄県'],'桜島は鹿児島県。今は東側が大隅半島と陸続きです。'],
+ ['沖縄県','琉球王国の歴史が残る首里城へ。','那覇から、宮古島や石垣島へ。',['鹿児島県','長崎県','宮崎県'],'那覇市は沖縄県の県庁所在地。首里城跡は琉球王国ゆかりの世界遺産の一部です。']
+].map(([pref,clue,hint,other,note],id)=>({pref,clue,hint,other,note,id}));
+const key='tabisaki-passport-v1', $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let earned=new Set(),best=0,recent=[],state=null;
+try{const v=JSON.parse(localStorage.getItem(key)||'{}');earned=new Set(Array.isArray(v.earned)?v.earned.filter(x=>bank.some(q=>q.pref===x)):[]);best=Number.isInteger(v.best)?Math.min(6,Math.max(0,v.best)):0;recent=Array.isArray(v.recent)?v.recent.filter(x=>Number.isInteger(x)&&x>=0&&x<bank.length).slice(0,6):[]}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify({earned:Array.from(earned),best,recent}))}catch{}}
+function tag(name,cls,content){const el=document.createElement(name);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el}
+function btn(label,kind,fn){const el=tag('button',kind,label);el.addEventListener('click',fn);return el}
+function goTo(el){el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})}
+function holder(){const panel=tag('section','ticket');$('board').replaceChildren(panel);return panel}
+function stampRow(items){const row=tag('div','stamp-row');items.forEach(x=>row.append(tag('span','stamp',x)));return row}
+function home(){
+ $('home').hidden=false;const p=holder(),h=tag('h2','','旅のスタンプ帳');
+ p.append(h,tag('p','lede',earned.size+' / '+bank.length+' 都道府県を発見'));
+ if(earned.size)p.append(stampRow(Array.from(earned)));
+ p.append(tag('p','small','スタンプはこのブラウザに保存されます。'));
+ goTo($('home-title'));
+}
+function newRoute(){
+ const fresh=bank.filter(q=>!recent.includes(q.id)&&!earned.has(q.pref));
+ const freshSeen=bank.filter(q=>!recent.includes(q.id)&&earned.has(q.pref));
+ const repeat=bank.filter(q=>recent.includes(q.id));
+ const deck=[...shuffle(fresh),...shuffle(freshSeen),...shuffle(repeat)].slice(0,6);
+ recent=deck.map(q=>q.id);persist();start(deck,false);
+}
+function start(deck,review){
+ if(!deck.length)return;
+ state={deck,review,i:0,history:[],points:0,run:0,streak:0,newStamps:[],hint:false,locked:false};
+ $('home').hidden=true;question();
+}
+function question(){
+ const s=state,q=s.deck[s.i];s.hint=false;s.locked=false;
+ const p=holder(),pr=tag('div','progress');pr.append(tag('span','',s.review?'復習の旅':'旅のきっぷ'),tag('span','',(s.i+1)+' / '+s.deck.length));p.append(pr);
+ const rail=tag('div','rail');rail.setAttribute('aria-hidden','true');
+ s.deck.forEach((_,i)=>{const dot=tag('span');dot.dataset.mark=i===s.i?'active':i<s.i?(s.history[i].ok?'win':'miss'):'';rail.append(dot)});p.append(rail);
+ const h=tag('h2','clue',q.clue);h.tabIndex=-1;
+ p.append(tag('p','eyebrow','この旅先はどこ？'),h);
+ const ha=tag('div','hintarea'),hl=tag('p','hintline');hl.setAttribute('role','status');hl.hidden=true;
+ const hb=btn('もうひとつヒント','secondary',()=>{if(s.locked||s.hint)return;s.hint=true;hl.hidden=false;hl.textContent=q.hint;hb.setAttribute('aria-expanded','true');hb.setAttribute('aria-disabled','true');hb.textContent='ヒントを表示中'});
+ hl.id='hint';hb.setAttribute('aria-controls','hint');hb.setAttribute('aria-expanded','false');ha.append(hb,hl);p.append(ha);
+ const grid=tag('div','options'),options=shuffle([q.pref,...q.other]),buttons=[];
+ options.forEach(value=>{const b=btn(value,'option',()=>answer(value));buttons.push(b);grid.append(b)});p.append(grid);
+ const info=tag('section','feedback');info.hidden=true;p.append(info);
+ const controls=tag('div','controls');controls.hidden=true;
+ const next=btn(s.i+1===s.deck.length?'旅の結果を見る':'次の旅先へ','primary',()=>{if(state!==s||!s.locked||!next.isConnected)return;if(s.i+1===s.deck.length)results();else{s.i++;question()}});
+ controls.append(next);p.append(controls);
+ function answer(value){
+  if(s.locked)return;
+  s.locked=true;const ok=value===q.pref;
+  s.history.push({q,ok,value});
+  if(ok){s.points++;s.run++;s.streak=Math.max(s.streak,s.run);if(!earned.has(q.pref)){earned.add(q.pref);s.newStamps.push(q.pref);persist()}}else{s.run=0;info.classList.add('miss')}
+  buttons.forEach((b,i)=>{b.setAttribute('aria-disabled','true');if(options[i]===q.pref){b.classList.add('correct');b.append(tag('span','mark','✓ 正解'))}else if(options[i]===value){b.classList.add('wrong');b.append(tag('span','mark','× 選んだ答え'))}});
+  hb.setAttribute('aria-disabled','true');
+  const result=tag('strong','',ok?'正解！ '+q.pref:'正解は '+q.pref);
+  result.tabIndex=-1;info.append(result,tag('p','',q.note));info.hidden=false;controls.hidden=false;
+  goTo(result);
+ }
+ goTo(h);
+}
+function results(){
+ const s=state,misses=s.history.filter(x=>!x.ok);
+ if(!s.review&&s.points>best){best=s.points;persist()}
+ const p=holder(),h=tag('h2','',s.points===s.deck.length?'全問正解！':'旅の結果');h.tabIndex=-1;
+ p.append(tag('p','eyebrow',s.review?'復習の旅・到着':'今回の旅・到着'),h);
+ const scores=tag('div','score');
+ for(const [label,n] of [['正解',s.points+' / '+s.deck.length],['連続正解',s.streak+'問'],['6問の旅 ベスト',best+' / 6']]){const item=tag('span','',label+' ');item.append(tag('b','',n));scores.append(item)}p.append(scores);
+ if(s.newStamps.length)p.append(tag('h3','','今回の新しいスタンプ'),stampRow(s.newStamps));
+ if(misses.length){
+  p.append(tag('h3','','覚え直したい旅先'));const list=tag('ul','reviewlist');
+  misses.forEach(x=>list.append(tag('li','',x.q.pref+'：'+x.q.note)));p.append(list);
+ }
+ const actions=tag('div','controls');
+ if(misses.length)actions.append(btn('間違えた'+misses.length+'問だけ復習','primary',()=>start(shuffle(misses.map(x=>x.q)),true)));
+ actions.append(btn('別の6問で遊ぶ',misses.length?'secondary':'primary',newRoute),btn('スタンプ帳を見る','secondary',home));p.append(actions);
+ p.append(tag('p','small','集めたスタンプ：'+earned.size+' / '+bank.length));goTo(h);
+}
+$('start').addEventListener('click',newRoute);home();
+</script>
+</body>
+</html>
