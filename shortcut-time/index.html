@@ -1,0 +1,123 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161e2d"><title>ショートカットのじかん | Mac・Windows練習ゲーム</title><style>
+:root{color-scheme:dark;--bg:#161e2d;--panel:#202a3c;--edge:#445370;--text:#f3f7ff;--muted:#bac8dc;--mint:#8af0c6;--lilac:#c6bcff;--amber:#ffdd90}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}main{width:min(100% - 28px,780px);margin:0 auto;padding:25px 0 42px}header{margin:12px 0 20px}.eyebrow{color:var(--mint);letter-spacing:.15em;font-size:.75rem;font-weight:800}h1,h2,h3{margin:0;line-height:1.27}h1{font-size:clamp(1.8rem,6vw,3.35rem);letter-spacing:-.045em}h2{font-size:clamp(1.3rem,4vw,1.92rem)}p{margin:.4rem 0}.dim,footer{color:var(--muted)}a{color:var(--lilac)}.switch,.actions,.keys,.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.switch{margin-top:18px}.switch a{padding:7px 15px;border:1px solid var(--edge);border-radius:12px;text-decoration:none;font-weight:750}.switch a[aria-current=page]{background:var(--mint);border-color:var(--mint);color:#102a22}.card{background:var(--panel);border:1px solid var(--edge);border-radius:22px;padding:clamp(15px,4vw,27px);margin:14px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}.stat{border-left:2px solid var(--edge);padding-left:9px;font-size:.78rem;color:var(--muted)}.stat strong{font-size:1.14rem;color:var(--text);display:block}.stamps{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0 17px}.stamp{min-width:0;border:1px solid var(--edge);border-radius:8px;text-align:center;padding:4px 0;font-size:.73rem;color:var(--muted)}.stamp b{display:block;font-size:1.05rem}.stamp.yes{background:#25493e;color:var(--mint);border-color:#587f72}.stamp.today{outline:1px solid var(--lilac)}button,select,input[type=search]{font:inherit;color:var(--text);background:#26344d;border:1px solid var(--edge);border-radius:10px;padding:7px 12px;min-height:44px;font-weight:680}button{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:var(--mint);background:#31564e}button.primary{color:#102a22;background:var(--mint);border-color:var(--mint)}button.primary:hover{background:#a7fbd9}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:3px}.keys button{min-width:44px;box-shadow:0 3px #131b2a}.keys{margin:8px 0 12px}.sub{font-size:.85rem;color:var(--muted)}.entry{min-height:31px;font-weight:780;color:var(--lilac);margin:12px 0}.pill{display:inline-block;border-radius:20px;background:#323e5b;color:var(--text);padding:3px 10px;font-size:.77rem}.meta{justify-content:space-between;margin-bottom:4px}progress{width:100%;height:12px;accent-color:var(--mint);margin:6px 0 15px}.result{min-height:1.55em;color:var(--mint);margin:12px 0;white-space:pre-line}.result.bad{color:var(--amber)}.result:empty{display:none}.note{border-left:2px solid var(--lilac);padding-left:10px}.search{width:100%;margin:.65rem 0}.ref{list-style:none;padding:0;margin:0}.ref li{padding:10px 0;border-bottom:1px solid var(--edge)}.ref b{display:block;color:var(--mint)}summary{cursor:pointer;font-weight:750}.small{font-size:.82rem}.back{font-size:.82rem;display:inline-block;margin-top:12px}[hidden]{display:none!important}@media(max-width:370px){button,select{padding:6px 9px}.stat{font-size:.73rem}.stat strong{font-size:1rem}}
+</style></head><body><main><header><div class="eyebrow">KEYBOARD TRAINING · 05 / DAY</div><h1 id="brand">ショートカットのじかん</h1><p class="dim">毎日5問。手が覚えるまで、少しずつ。</p><nav class="switch" aria-label="練習するOS"><a data-os="mac" href="?os=mac">Mac版</a><a data-os="win" href="?os=win">Windows版</a></nav></header>
+<section class="card" id="home"><h2 id="dailyTitle" tabindex="-1">今日の5問</h2><p id="dailyNote" class="dim"></p><div class="stats"><div class="stat">連続の日数<strong id="streak"></strong></div><div class="stat">定着した操作<strong id="mastered"></strong></div><div class="stat">いま復習できる操作<strong id="dueCount"></strong></div></div><div class="stamps" id="stamps" aria-label="過去7日間の練習"></div><div class="actions"><button id="daily" class="primary">今日の5問をはじめる</button><button id="review">苦手を復習</button></div><details style="margin-top:15px"><summary>テーマで自由に練習</summary><div class="actions" style="margin-top:10px"><label for="category">テーマ</label><select id="category"></select><button id="practice">練習する</button><button id="basics">入門12問</button></div></details><p id="storageNote" class="sub" hidden>このブラウザでは練習記録を保存できません。</p></section>
+<section class="card" id="play" hidden aria-label="問題">
+<div class="meta"><strong id="counter"></strong><span class="pill" id="topic"></span></div><progress id="progress" max="5" value="0" aria-label="ラウンドの進み具合"></progress>
+<h2 id="question" tabindex="-1"></h2><p class="sub" id="tip"></p>
+<div id="answerArea"><div class="keys" id="mods" aria-label="修飾キー"></div><div class="keys" id="keyChoices" aria-label="組み合わせるキー"></div><p class="entry" id="entry" aria-live="polite"></p><div class="actions"><button class="primary" id="judge">答え合わせ</button><button id="peek">答えを見る</button><button id="live" aria-pressed="false">実キーで練習</button></div><p class="sub" id="liveGuide" role="status"></p></div>
+<p id="feedback" class="result" role="status"></p><p id="explain" class="note" hidden></p>
+<div class="actions"><button class="primary" id="next" hidden>次へ</button><button id="exit">ホームに戻る</button></div></section>
+<section class="card" id="end" hidden><h2 id="endTitle" tabindex="-1">ラウンド終了</h2><p id="endScore"></p><p id="endNote" class="dim"></p><div class="actions"><button class="primary" id="done">ホームへ</button><button id="reviewRound">この回の苦手だけ</button></div></section>
+<details class="card"><summary>ショートカット帳を開く</summary><input type="search" class="search" id="search" aria-label="操作名やキーを検索" placeholder="例：スクショ、コピー、Ctrl"><p id="refCount" class="sub"></p><ul class="ref" id="ref"></ul></details>
+<footer>連続スタンプは「今日の5問」を解き切るとつきます。定着の目安は別の日に3回、一発正解。<br>記録はこのブラウザにだけ保存。ログイン不要。Mac版とWindows版の成績は別々です。<br><a href="../" class="back">← ゲーム一覧へ</a></footer></main>
+<script>
+"use strict";
+const BANK={"mac":[["copy","edit","選んだ文字をコピーする","meta","c","文字を残したままコピー。Windowsでは Ctrl＋C。","A",1],["paste","edit","コピーした文字を貼り付ける","meta","v","貼り付け先で押す。Windowsでは Ctrl＋V。","A",1],["undo","edit","直前の編集を取り消す","meta","z","操作を一手戻す。Windowsでは Ctrl＋Z。","A",1],["find","browser","Chromeのページ内から言葉を探す","meta","f","Web全体ではなく開いているページ内を検索。","C",0],["close-tab","browser","Chromeの今のタブを閉じる（Wを使う方）","meta","w","タブだけ閉じる。アプリの終了とは別。","C",0],["minimize","screen","今のウィンドウを最小化する","meta","m","閉じずにDockへしまう。","A",0],["quit","screen","今のアプリを終了する","meta","q","一つのタブを閉じる操作とは別。","A",0],["capture-area","screen","ドラッグで選んだ範囲を画像ファイルにする","shift+meta","4","押してからドラッグ。通常はファイルに保存。","S",0],["capture-copy","screen","選んだ範囲を画像ファイルにせずコピーする","ctrl+shift+meta","4","範囲撮影にControlを足す。撮ったあと⌘Vで貼り付け。","S",0],["switch-app","screen","起動中のアプリを切り替える","meta","tab","⌘を押したままTabで別のアプリを選ぶ。","A",0],["language","system","前の入力ソースに切り替える","ctrl","space","入力ソースを複数設定しているとき。設定で変更可能。","I",0],["spotlight","system","Spotlightでアプリやファイルを探す","meta","space","アプリ名を入力してReturnで開ける。","A",0],["cut","edit","選んだ文字を切り取る","meta","x","元の場所から消して、別の場所に貼り付けられる。","A",1],["redo","edit","取り消した編集をやり直す","shift+meta","z","取り消しにShiftを足す。対応するアプリで使える。","A",1],["all","edit","文書や入力欄の内容をすべて選択する","meta","a","文書や入力欄にカーソルを置いてから。","A",1],["word-left","edit","文書でカーソルを一語ぶん左へ動かす","alt","arrowleft","1文字ではなく単語単位。主に英字で違いが分かる。","A",0],["match-style","edit","対応するMacアプリで貼り付け先の書式にそろえる","alt+shift+meta","v","「ペーストしてスタイルを合わせる」。アプリによってキーが違う。","A",0],["hide","screen","今のアプリのウィンドウをまとめて隠す","meta","h","最小化や終了ではなく非表示。アプリに戻れば使える。","A",0],["force","system","応答しないアプリを終了するための一覧を開く","alt+meta","escape","一覧を開くだけ。未保存の作業があれば強制終了前に注意。","A",0],["lock","system","離席するときMacをロックする","ctrl+meta","q","アプリ終了の⌘Qと違い、Controlも押す。","A",0],["capture-all","screen","画面全体を画像ファイルにする","shift+meta","3","ドラッグ不要。通常はファイルに保存。","S",0],["capture-toolbar","screen","撮影と画面収録のツールを表示する","shift+meta","5","画面・範囲・動画などを選べる。","S",0],["new-window","files","Finderの新しいウィンドウを開く","meta","n","先にFinderを選ぶ。アプリによって⌘Nの意味は違う。","A",0],["new-folder","files","Finderで新しいフォルダを作る","shift+meta","n","Finder内の操作。Chromeでは同じキーがシークレット。","A",0],["search-files","files","Finderでファイルの検索を始める","meta","f","先にFinderを選ぶ。Chromeで押すとページ内検索になる。","A",0],["preview","files","選んだファイルを開かずに中身を見る","","space","Finderでファイルを選択してからSpaceだけ押す。","A",0],["info","files","選んだファイルのサイズや種類を確認する","meta","i","Finderで対象を選ぶと「情報を見る」が開く。","A",0],["downloads","files","Finderで「ダウンロード」を開く","alt+meta","l","Chromeのダウンロード履歴ではなく実際のフォルダ。","A",0],["apps","files","Finderで「アプリケーション」を開く","shift+meta","a","インストールしたアプリを探すとき。","A",0],["goto","files","Finderにフォルダのパスを入力して移動する","shift+meta","g","「フォルダへ移動」が開く。","A",0],["list-view","files","Finderの表示をリスト形式に切り替える","meta","2","ファイル名や更新日時を縦に見比べたいとき。","A",0],["move-file","files","Finderでコピー済みのファイルを元の場所から移動する","alt+meta","v","先に⌘Cでコピーし、移動先で押す。通常の⌘Vは複製。","A",0],["new-tab","browser","Chromeで新しいタブを開く","meta","t","今のタブを残して、もう一枚開く。","C",0],["reopen-tab","browser","Chromeで閉じたタブを開き直す","shift+meta","t","誤ってタブを閉じたとき。","C",0],["address","browser","Chromeでアドレスバーに移動する（Lを使う方）","meta","l","URLや検索語をすぐ入力できる。","C",0],["next-tab","browser","Chromeで右隣のタブに移る（矢印を使う方）","alt+meta","arrowright","アプリを切り替える⌘Tabとは別。","C",0],["new-private","browser","Chromeでシークレットウィンドウを開く","shift+meta","n","通常タブとは別ウィンドウで開く。","C",0],["history","browser","Chromeで履歴ページを開く","meta","y","Windows版ChromeのCtrl＋Hのままではない。","C",0],["downloads-page","browser","Chromeでダウンロード履歴を開く","shift+meta","j","MacのChromeではShiftが必要。Finderのフォルダとは別。","C",0],["zoom-reset","browser","Chromeでページの拡大率を標準に戻す","meta","0","数字の0。ページ全体の拡大率を戻す。","C",0]],"win":[["copy","edit","選択した文字をコピーする","ctrl","c","コピー元はそのまま。","M",1],["cut","edit","選択した文字を切り取る","ctrl","x","元から取り除き、貼り付けられる状態に。","M",1],["paste","edit","コピーした内容を貼り付ける","ctrl","v","入力欄にカーソルを置いてから。","M",1],["undo","edit","直前の編集を元に戻す","ctrl","z","書き直す前にまずこれ。","M",1],["all","edit","入力欄の文章をすべて選ぶ","ctrl","a","入力欄にカーソルがある場合。","M",1],["word-right","edit","入力欄でカーソルを1単語先へ進める","ctrl","arrowright","1文字ずつではなく単語単位。","M",0],["desktop","screen","アプリを閉じず一時的にデスクトップを見せる","meta","d","もう一度で戻る。","M",0],["explorer","files","エクスプローラーを開く","meta","e","ファイルやフォルダーを探す入口。","M",0],["settings","system","Windowsの設定を開く","meta","i","ネットワークや画面の設定へ。","M",0],["search","system","Windowsの検索を開く","meta","s","アプリやファイル名を検索。","M",0],["lock","system","PCの画面をロックする","meta","l","離席時に使う。本番では画面がロックされる。","M",0],["capture-area","screen","範囲を選んでスクリーンショットを撮る","meta+shift","s","範囲を選ぶと画像がクリップボードに入る。","M",0],["clipboard","system","クリップボード履歴を開く","meta","v","初回は履歴の有効化が必要なことがある。","M",0],["emoji","system","絵文字パネルを開く（ピリオドを使う方）","meta",".","入力欄で絵文字を選べる。","M",0],["run","system","「ファイル名を指定して実行」を開く","meta","r","検索画面とは別。","M",0],["voice","system","音声入力のパネルを開く","meta","h","テキスト入力欄で使う。","M",0],["taskmanager","system","タスク マネージャーを直接開く","ctrl+shift","escape","固まったアプリや使用率を確認できる。","M",0],["switch","screen","開いている別のアプリへ切り替える","alt","tab","Altを押したままTabで順送り。","M",0],["taskview","screen","タスク ビューで開いているウィンドウを一覧表示する","meta","tab","仮想デスクトップも表示。","M",0],["snap-left","screen","ウィンドウを画面左側に並べる","meta","arrowleft","右に並べたいときは反対方向。","M",0],["maximize","screen","通常表示のウィンドウを最大化する","meta","arrowup","画面いっぱいに作業領域を広げる。","M",0],["virtual-desktop","screen","新しい仮想デスクトップを追加する","meta+ctrl","d","作業のまとまりごとに画面を分ける。","M",0],["close-app","screen","開いているウィンドウを閉じる（アプリ共通）","alt","f4","操作中のウィンドウが閉じるので練習は画面キーで。","M",0],["new-folder","files","エクスプローラーで新しいフォルダーを作る","ctrl+shift","n","Chromeでは同じキーでシークレットウィンドウ。","M",0],["rename","files","選んだファイルの名前を変更する","","f2","先にファイルを選ぶ。","M",0],["properties","files","選んだファイルのプロパティを開く","alt","enter","サイズや種類が見られる。","M",0],["parent","files","エクスプローラーで1つ上の階層へ移動する","alt","arrowup","履歴の「戻る」とは別。","M",0],["preview","files","エクスプローラーのプレビューペインを表示・非表示にする","alt","p","ファイルを開かず内容の一部を確認。","M",0],["new-tab","browser","Chromeで新しいタブを開く","ctrl","t","同じウィンドウで開く。","C",0],["close-tab","browser","Chromeで今のタブを閉じる（Wを使う方）","ctrl","w","最後のタブだとウィンドウも閉じる。","C",0],["reopen-tab","browser","Chromeで閉じたタブを開き直す","ctrl+shift","t","続けて押すと以前に閉じたタブも戻せる。","C",0],["next-tab","browser","Chromeで右隣のタブへ移動する（Tabを使う方）","ctrl","tab","端まで行くと先頭に戻る。","C",0],["prev-tab","browser","Chromeで左隣のタブへ移動する（Tabを使う方）","ctrl+shift","tab","右移動の組み合わせにShiftを追加。","C",0],["address","browser","Chromeのアドレスバーに移動する（Lを使う方）","ctrl","l","URLを直すことも、検索することもできる。","C",0],["find","browser","Chromeのページ内から言葉を探す","ctrl","f","Web全体ではなく、今のページを検索。","C",0],["downloads","browser","Chromeのダウンロード一覧を開く","ctrl","j","保存先を探すときに便利。","C",0],["history","browser","Chromeの履歴を開く","ctrl","h","以前に見たページを探せる。","C",0],["reload","browser","Chromeで今のページを再読み込みする（Rを使う方）","ctrl","r","ページが更新されたか確認するとき。","C",0]]};
+const src={A:"https://support.apple.com/ja-jp/102650",S:"https://support.apple.com/ja-jp/guide/mac-help/mh26782/mac",I:"https://support.apple.com/ja-jp/guide/mac-help/mchlp1406/mac",C:"https://support.google.com/chrome/answer/157179?hl=ja",M:"https://support.microsoft.com/ja-jp/accessibility/windows/keyboard-shortcuts-in-windows"};
+const os=new URLSearchParams(location.search).get("os")==="win"?"win":"mac", isMac=os==="mac";
+const cats={edit:"文字編集",browser:"ブラウザ",files:"ファイル",screen:"画面・ウィンドウ",system:"検索・入力・設定"};
+const label={meta:isMac?"⌘ Command":"⊞ Windows",ctrl:"Ctrl",shift:isMac?"⇧ Shift":"Shift",alt:isMac?"⌥ Option":"Alt",space:"Space",tab:"Tab",enter:isMac?"Return":"Enter",escape:"Esc",backspace:isMac?"Delete":"Backspace",delete:"Delete",arrowleft:"←",arrowright:"→",arrowup:"↑",arrowdown:"↓",pagedown:"Page Down",pageup:"Page Up",home:"Home",end:"End",f2:"F2",f4:"F4",f5:"F5",f6:"F6",f11:"F11",printscreen:"PrtSc",",":",",".":".","/":"/","+":"+","-":"−"};
+if(isMac)label.ctrl="⌃ Control";
+const ord=isMac?["ctrl","alt","shift","meta"]:["ctrl","alt","shift","meta"];
+const cards=BANK[os].map(r=>({id:r[0],category:r[1],title:r[2],mods:r[3]?r[3].split("+"):[],key:r[4],note:r[5],source:r[6],live:r[7]===1}));
+const el=id=>document.getElementById(id), visible=(id,yes)=>el(id).hidden=!yes, keyLabel=k=>label[k]||k.toUpperCase(), fmt=(mods,k)=>[...ord.filter(m=>mods.includes(m)).map(keyLabel),...(k?[keyLabel(k)]:[])].join(" ＋ ");
+const word=c=>fmt(c.mods,c.key), ref=c=>src[c.source]||c.source, osName=isMac?"Mac":"Windows";
+const storeKey="shortcut-time:v2:"+os;
+let state={days:{},learn:{}};try{let got=JSON.parse(localStorage.getItem(storeKey));if(got&&got.days&&got.learn)state=got;localStorage.setItem(storeKey,JSON.stringify(state))}catch(e){visible("storageNote",true)}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(state))}catch(e){visible("storageNote",true)}}
+const localDate=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map((v,i)=>i?String(v).padStart(2,"0"):v).join("-")};
+function dayPlus(date,n){const [y,m,d]=date.split("-").map(Number), t=new Date(y,m-1,d+n,12);return [t.getFullYear(),String(t.getMonth()+1).padStart(2,"0"),String(t.getDate()).padStart(2,"0")].join("-")}
+function hash(s){let v=2166136261;for(const c of s)v=Math.imul(v^c.charCodeAt(0),16777619);return v>>>0}
+const sorted=(set,seed)=>[...set].sort((a,b)=>hash(seed+"|"+a.id)-hash(seed+"|"+b.id));
+const due=c=>!!state.learn[c.id]&&state.learn[c.id].due<=localDate();
+const weak=c=>!!state.learn[c.id]&&(state.learn[c.id].level===0||due(c));
+function chooseDay(){
+ const now=localDate();let row=state.days[now];
+ if(!row||!Array.isArray(row.ids)||row.ids.some(id=>!cards.some(c=>c.id===id))){
+  const old=row||{}, review=sorted(cards.filter(due),now).slice(0,2), seen=new Set(review.map(c=>c.id));
+  const fresh=sorted(cards.filter(c=>!state.learn[c.id]&&!seen.has(c.id)),now);
+  const known=sorted(cards.filter(c=>state.learn[c.id]&&!seen.has(c.id)),now);
+  state.days[now]={...old,ids:[...review,...fresh,...known].slice(0,5).map(c=>c.id)};row=state.days[now];save();
+ }
+ return row;
+}
+function log(c,ok,date){const prev=state.learn[c.id]||{level:0};const level=ok?prev.date===date&&prev.level>0?prev.level:Math.min(4,prev.level+1):0;const span=[1,1,3,7,14][level];state.learn[c.id]={level,date,due:dayPlus(date,span)}}
+let deck=[],idx=0,kind="",roundDate="",cleared=false,first=true,armed=false,letter="",wrong=[],score=0,selected=new Set(),screen="home",tapPending=false;
+function views(view){screen=view;for(const v of ["home","play","end"])visible(v,v===view)}
+function put(id,text){el(id).textContent=text}
+function make(tag,text){let e=document.createElement(tag);e.textContent=text;return e}
+function btn(text,handler){let b=make("button",text);b.type="button";b.ariaPressed="false";b.onclick=handler;return b}
+function sourceLink(c){let a=make("a","公式の一覧");a.href=ref(c);a.target="_blank";a.rel="noopener noreferrer";return a}
+function home(focus=false){
+ views("home");const today=localDate(), row=chooseDay(), n=cards.filter(weak).length;
+ let offset=state.days[today]?.completed?0:-1, streak=0;
+ for(let i=offset;i>=offset-365&&state.days[localDate(i)]?.completed;i--)streak++;
+ put("streak",streak+"日");put("mastered",Object.values(state.learn).filter(c=>c.level>=3).length+" / "+cards.length);
+ put("dueCount",n+"件");el("review").disabled=n===0;
+ put("daily",row.completed?"今日の5問をもう一度":row.pos>0?"今日の5問を再開":"今日の5問をはじめる");
+ put("dailyNote",row.completed?"今日は済み。初回 "+row.score+" / "+row.ids.length+" 正解。":row.pos>0?"途中から再開できます。":"未挑戦を中心に、覚え直したい操作も出題します。");
+ el("stamps").replaceChildren();
+ for(let i=-6;i<=0;i++){let d=localDate(i), yes=!!state.days[d]?.completed, cell=make("div","");cell.className="stamp"+(yes?" yes":"")+(i===0?" today":"");cell.setAttribute("aria-label",d+(yes?" 練習済み":" オフ"));cell.append(make("span",i===0?"今日":d.slice(5).replace("-","/")),make("b",yes?"✓":"·"));el("stamps").append(cell)}
+ if(focus)el("dailyTitle").focus();
+}
+function start(set,type,day=""){
+ if(!set.length)return;deck=set;kind=type;roundDate=day||localDate();idx=0;score=0;wrong=[];
+ if(kind==="daily"){const d=state.days[roundDate];idx=d.pos||0;score=d.score||0;wrong=(d.wrong||[]).map(i=>cards.find(c=>c.id===i)).filter(Boolean)}
+ views("play");render();
+}
+function optionSet(c){const fav={arrowleft:["arrowright","arrowup","home"],arrowright:["arrowleft","arrowdown","end"],arrowup:["arrowdown","arrowleft","home"],arrowdown:["arrowup","arrowright","end"],space:["enter","tab","escape"],tab:["space","enter","escape"],enter:["space","tab","escape"],escape:["tab","enter","space"],backspace:["delete","enter","escape"],delete:["backspace","enter","escape"]};
+ const group=/^[0-9]$/.test(c.key)?["0","2","3","4","5","6"]:/^f\d+$/.test(c.key)?["f2","f4","f5","f6","f11"]:fav[c.key]||["a","s","x","c","v","z","t","n","w","f","m","o","i","r","p",",","."];
+ let opts=[...new Set([c.key,...group])];opts=[c.key,...opts.filter(k=>k!==c.key).sort((a,b)=>hash(c.id+a)-hash(c.id+b)).slice(0,3)];return opts.sort((a,b)=>hash(a+"~"+c.id)-hash(b+"~"+c.id));
+}
+function entry(){put("entry",selected.size||letter?fmt([...selected],letter):"使うキーを組み合わせてください");for(const b of el("mods").children)b.ariaPressed=String(selected.has(b.dataset.key));for(const b of el("keyChoices").children)b.ariaPressed=String(b.dataset.key===letter)}
+function render(){
+ const c=deck[idx];if(!c){finish();return}
+ first=!wrong.some(x=>x.id===c.id);armed=false;cleared=false;tapPending=false;selected=new Set();letter="";
+ put("counter",(idx+1)+" / "+deck.length);put("topic",cats[c.category]);el("progress").max=deck.length;el("progress").value=idx;put("question",c.title);
+ put("tip",c.live?"画面で選ぶか、実キー入力をオンにして打ってみましょう。":"画面上のキーで練習します。OSやブラウザの操作は実行しません。");
+ put("feedback","");el("feedback").className="result";put("liveGuide","");visible("explain",false);visible("answerArea",true);visible("next",false);visible("live",c.live);el("live").ariaPressed="false";
+ el("mods").replaceChildren();el("keyChoices").replaceChildren();
+ for(const k of ord){let b=btn(keyLabel(k),()=>{selected.has(k)?selected.delete(k):selected.add(k);entry()});b.dataset.key=k;el("mods").append(b)}
+ for(const k of optionSet(c)){let b=btn(keyLabel(k),()=>{letter=k;entry()});b.dataset.key=k;el("keyChoices").append(b)}
+ entry();el("question").focus();
+}
+function markMiss(c){if(first){wrong.push(c);first=false;if(kind==="daily"){state.days[roundDate].wrong=wrong.map(x=>x.id);save()}}}
+function judge(mods,k,reveal=false){
+ if(screen!=="play"||cleared||tapPending)return;const c=deck[idx];
+ if(!reveal&&!k){put("feedback","文字・数字など、組み合わせるキーも選んでください。");return}
+ const match=mods.length===c.mods.length&&c.mods.every(m=>mods.includes(m))&&k===c.key;
+ if(!reveal&&!match){markMiss(c);el("feedback").className="result bad";put("feedback","惜しい。修飾キーと最後のキーを見直してみましょう。");return}
+ if(reveal)markMiss(c);else if(first)score++;cleared=true;armed=false;tapPending=true;
+ el("feedback").className="result";put("feedback",(reveal?"答え：":first?"一発正解！ ":"正解！ ")+word(c));
+ const explain=el("explain");explain.replaceChildren(document.createTextNode(c.note+" "),sourceLink(c));visible("explain",true);
+ el("progress").value=idx+1;visible("next",true);visible("answerArea",false);put("next",idx+1===deck.length?"結果を見る":"次の問題");
+ if(kind!=="again")log(c,first,roundDate);
+ if(kind==="daily"){const d=state.days[roundDate];d.pos=idx+1;d.score=score;d.wrong=wrong.map(x=>x.id);if(d.pos===deck.length)d.completed=true}
+ save();el("next").focus();
+}
+function finish(){views("end");put("endTitle",kind==="daily"?"今日の5問をクリア！":"ラウンド終了");put("endScore","一発正解 "+score+" / "+deck.length+"問");put("endNote",wrong.length?wrong.length+"問を続けて復習できます。":kind==="daily"?"スタンプを押しました。次は明日の5問へ。":"この回に苦手はありません。");visible("reviewRound",!!wrong.length);el("endTitle").focus()}
+function library(){
+ const q=el("search").value.trim().toLowerCase(), matches=cards.filter(c=>[c.title,cats[c.category],word(c),c.note].join(" ").toLowerCase().includes(q));
+ el("ref").replaceChildren();put("refCount",matches.length+"件");
+ for(const c of matches){const li=make("li","");li.append(make("span",c.title),make("b",word(c)));const detail=make("span",c.note+" ");detail.className="sub";detail.append(sourceLink(c));li.append(detail);el("ref").append(li)}
+}
+document.title=osName+"のじかん | ショートカット練習";put("brand",osName+"のじかん");document.querySelectorAll("[data-os]").forEach(a=>{if(a.dataset.os===os)a.setAttribute("aria-current","page")});
+for(const [key,name] of [["all","すべて"],...Object.entries(cats)]){let o=make("option",name);o.value=key;el("category").append(o)}
+el("daily").onclick=()=>{const d=chooseDay();start(d.ids.map(i=>cards.find(c=>c.id===i)),d.completed?"again":"daily",localDate())};
+el("review").onclick=()=>start(sorted(cards.filter(weak),localDate()).slice(0,10),"review");
+el("practice").onclick=()=>{const cat=el("category").value;start(sorted(cards.filter(c=>cat==="all"||cat===c.category),String(Date.now())).slice(0,8),"practice")};
+el("basics").onclick=()=>start(cards.slice(0,12),"practice");el("reviewRound").onclick=()=>start(wrong,"review");
+el("peek").onclick=()=>judge([],null,true);el("judge").onclick=()=>judge([...selected],letter);el("next").onclick=()=>{if(++idx<deck.length)render();else finish()};
+el("live").onclick=()=>{armed=!armed;el("live").ariaPressed=String(armed);put("liveGuide",armed?"実キー練習中。文字編集用の組み合わせだけを判定します。":"")};
+el("exit").onclick=el("done").onclick=()=>home(true);el("search").oninput=library;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&screen==="home")home()});
+document.addEventListener("keydown",e=>{
+ if(!armed||screen!=="play"||cleared||tapPending||e.repeat||e.isComposing)return;
+ const mod=[...(e.ctrlKey?["ctrl"]:[]),...(e.altKey?["alt"]:[]),...(e.shiftKey?["shift"]:[]),...(e.metaKey?["meta"]:[])];
+ const k=e.key.toLowerCase(), main=isMac?"meta":"ctrl";
+ if(!mod.includes(main)||!["a","c","v","x","z","y"].includes(k)||mod.includes("alt")||mod.includes(isMac?"ctrl":"meta"))return;
+ e.preventDefault();judge(mod,k);
+});
+if(location.protocol==="file:")document.querySelector(".back").hidden=true;
+home();library();
+</script></body></html>
