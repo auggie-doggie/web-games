@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>くっつけ計算</title>
+<meta name="claude:search" content="数字の泡を＋−×÷でくっつけて、指定された数をぴったり作る5問のパズルゲーム。">
+<link rel="stylesheet" href="../liquid.css">
+<style>
+main{width:min(100% - 2rem,28rem);margin:auto;padding:1.5rem 0 3rem}h1{font-size:2rem;margin:0}.sub{color:var(--dim)}
+.card{padding:1.1rem;text-align:center}#step{font-size:.85rem;color:var(--mint);font-weight:800}
+#target{font-size:3.6rem;font-weight:900;line-height:1.2;color:var(--amber)}
+#bubbles{display:flex;justify-content:center;gap:.6rem;min-height:6.5rem;align-items:center}
+.bubble{width:4.6rem;height:4.6rem;border-radius:50%;border:1px solid var(--edge);color:var(--ink);font:900 1.6rem system-ui;cursor:pointer;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45),rgba(143,184,224,.28) 45%,rgba(157,156,207,.35));transition:transform .3s var(--spring)}
+.bubble[aria-pressed=true]{transform:scale(1.15);box-shadow:0 0 0 3px var(--mint)}
+.bubble.born{animation:born .45s var(--spring)}@keyframes born{from{transform:scale(1.5);border-radius:40% 60% 55% 45%}to{transform:scale(1)}}
+.ops,.tools{display:grid;gap:.5rem;margin:.7rem 0}.ops{grid-template-columns:repeat(4,1fr)}.tools{grid-template-columns:repeat(3,1fr)}
+.ops button{font-size:1.5rem}.ops button[aria-pressed=true]{background:var(--mint);color:#10131f}
+.tools button{padding:.4rem;font-size:.9rem}#message{min-height:3.4rem;font-weight:800}#next,#again{width:100%}
+#total{font-size:2rem;font-weight:900;color:var(--mint)}li{text-align:left}
+</style></head><body><main>
+<a class="lq-btn ghost back" href="../" style="text-decoration:none;min-height:40px;margin-bottom:.8rem">← 一覧</a>
+<h1 class="lq-title">くっつけ計算</h1><p class="sub">泡を2つと記号を選んでくっつける。最後の1つを目標の数に。</p>
+<section class="lq-card card" id="play">
+<div id="step"></div><div id="target" aria-label="目標の数"></div>
+<div id="bubbles"></div>
+<div class="ops" id="ops"></div>
+<div id="message" aria-live="polite"></div>
+<div class="tools"><button class="lq-btn ghost" id="undo">1つ戻す</button><button class="lq-btn ghost" id="hint">ヒント</button><button class="lq-btn ghost" id="skip">あきらめる</button></div>
+<button class="lq-btn" id="next" hidden>次の問題</button>
+</section>
+<section class="lq-card card" id="end" hidden><div id="total"></div><p id="best"></p><ol id="list"></ol><button class="lq-btn" id="again">もう1回</button></section>
+</main>
+<script src="../liquid.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),bestKey='kuttsuke-best-v1';
+const OPS={'＋':(a,b)=>a+b,'−':(a,b)=>a>=b?a-b:null,'×':(a,b)=>a*b,'÷':(a,b)=>b&&a%b===0?a/b:null};
+// every way to finish from these numbers: final value -> {ways, first step}
+function solve(nums,memo=new Map()){
+ const key=[...nums].sort((a,b)=>a-b).join(',');if(memo.has(key))return memo.get(key);
+ const out=new Map();
+ if(nums.length===1)out.set(nums[0],{ways:1,step:null});
+ else for(let i=0;i<nums.length;i++)for(let j=0;j<nums.length;j++){
+  if(i===j)continue;
+  for(const [op,f] of Object.entries(OPS)){
+   if((op==='＋'||op==='×')&&i>j)continue;
+   const v=f(nums[i],nums[j]);if(v===null)continue;
+   const rest=nums.filter((_,k)=>k!==i&&k!==j);rest.push(v);
+   for(const [t,r] of solve(rest,memo)){const have=out.get(t);if(have)have.ways+=r.ways;else out.set(t,{ways:r.ways,step:[nums[i],op,nums[j]]})}
+  }
+ }
+ memo.set(key,out);return out;
+}
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+// later questions have fewer ways to reach the target
+const LEVELS=[[30,999],[18,45],[10,24],[5,12],[1,6]];
+function make(level){
+ const [lo,hi]=LEVELS[level];
+ for(;;){
+  const nums=[0,0,0,0].map(()=>rnd(1,9)),sum=nums.reduce((a,b)=>a+b),found=solve(nums);
+  const ok=[...found].filter(([t,r])=>t>=10&&t<=48&&t!==sum&&r.ways>=lo&&r.ways<=hi);
+  if(ok.length)return{nums,target:ok[rnd(0,ok.length-1)][0]};
+ }
+}
+let index,results,q,bubbles,history,picked,op,hinted,done;
+function start(){index=0;results=[];$('end').hidden=true;$('play').hidden=false;load()}
+function load(){q=make(index);bubbles=[...q.nums];history=[];picked=null;op=null;hinted=false;done=false;
+ $('step').textContent='第'+(index+1)+'問 / 5　この数を作ろう';$('target').textContent=q.target;$('message').textContent='';$('next').hidden=true;Liquid.enter($('play'));render()}
+function render(born){
+ $('bubbles').replaceChildren(...bubbles.map((n,i)=>{const b=document.createElement('button');b.className='bubble'+(i===born?' born':'');b.textContent=n;b.disabled=done;b.setAttribute('aria-pressed',String(picked===i));b.onclick=()=>choose(i);return b}));
+ for(const b of $('ops').children){b.setAttribute('aria-pressed',String(b.textContent===op));b.disabled=done}
+ $('undo').disabled=done||!history.length;$('hint').disabled=$('skip').disabled=done;
+}
+function choose(i){
+ if(done)return;
+ if(picked===null||op===null){picked=picked===i?null:i;render();return}
+ if(picked===i){picked=null;render();return}
+ const v=OPS[op](bubbles[picked],bubbles[i]);
+ if(v===null){$('message').textContent=op==='−'?'大きい数から引いてね':'割り切れる組み合わせだけ使えるよ';return}
+ history.push([...bubbles]);
+ const next=bubbles.filter((_,k)=>k!==picked&&k!==i),at=Math.min(picked,i,next.length);next.splice(at,0,v);bubbles=next;picked=null;op=null;$('message').textContent='';
+ if(bubbles.length===1){if(v===q.target)return finishQuestion(hinted?70:100,at);$('message').textContent=v+' になった。「1つ戻す」でやり直せるよ'}
+ render(at);
+}
+function finishQuestion(score,born){
+ done=true;results.push({score,q});render(born);
+ $('message').textContent=score?'ぴったり！ ＋'+score+'点':'答えの一例：'+solution().join(' → ');
+ $('next').textContent=index<4?'次の問題':'結果を見る';$('next').hidden=false;
+ if(score){const r=$('bubbles').getBoundingClientRect();Liquid.burst(r.left+r.width/2,r.top+r.height/2,14)}
+}
+function solution(){
+ let nums=[...q.nums];const steps=[];
+ while(nums.length>1){const [a,o,b]=solve(nums).get(q.target).step;const v=OPS[o](a,b);steps.push(a+o+b+'='+v);nums.splice(nums.indexOf(a),1);nums.splice(nums.indexOf(b),1);nums.push(v)}
+ return steps;
+}
+for(const name of Object.keys(OPS)){const b=document.createElement('button');b.className='lq-btn ghost';b.textContent=name;b.onclick=()=>{if(done)return;if(picked===null){$('message').textContent='先に泡を1つ選んでね';return}op=op===name?null:name;render()};$('ops').append(b)}
+$('undo').onclick=()=>{if(history.length){bubbles=history.pop();picked=null;op=null;$('message').textContent='';render()}};
+$('hint').onclick=()=>{
+ const found=solve(bubbles).get(q.target);hinted=true;
+ $('message').textContent=found?'ヒント：まず '+found.step.join(' '):'このままだと作れないよ。「1つ戻す」を押してね'};
+$('skip').onclick=()=>finishQuestion(0);
+$('next').onclick=()=>{if(++index<5){load();return}
+ const total=results.reduce((a,r)=>a+r.score,0);let best=null;try{const s=localStorage.getItem(bestKey);if(s!==null)best=Number(s);if(best===null||total>best)localStorage.setItem(bestKey,String(total))}catch{}
+ $('play').hidden=true;$('end').hidden=false;Liquid.enter($('end'));Liquid.countUp($('total'),total,' / 500点',1000);
+ $('best').textContent=best===null?'最初の記録です':total>best?'自己ベスト更新！':'自己ベスト '+best+'点';
+ $('list').replaceChildren(...results.map(r=>{const li=document.createElement('li');li.textContent=r.q.nums.join('・')+' で '+r.q.target+'：'+r.score+'点';return li}))};
+$('again').onclick=start;
+start();
+</script></body></html>

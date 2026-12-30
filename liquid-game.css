@@ -1,0 +1,7 @@
+/* Common overrides for the existing games (loaded after their own styles) */
+body{background:transparent!important;color:var(--ink);min-height:100vh}
+.lq-rip{position:relative;overflow:hidden;transition:transform .45s var(--spring),background .25s,border-color .25s}
+.lq-rip:active:not(:disabled){transform:scale(.97);transition-duration:.08s}
+.lq-card{border-color:var(--edge)}
+.lq-rip{box-shadow:0 4px 0 rgba(0,0,0,.38)}
+.lq-rip:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.38)}
