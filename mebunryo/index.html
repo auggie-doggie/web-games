@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>めぶんりょう（試作）</title>
+<meta name="claude:search" content="角度・分数・割合を目分量で合わせる5問のゲームの試作。指で線を動かして決定すると、ずれと点数が出る。">
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;color:#182723;background:#f8f7f0;line-height:1.6}
+*{box-sizing:border-box}body{margin:0;background:#f8f7f0}main{max-width:30rem;margin:auto;padding:1.25rem 1rem}
+h1{font-size:1.5rem;margin:0}.sub{color:#435650;margin:.1rem 0 .8rem;font-size:.9rem}
+.card{background:#fff;border:1px solid #cbd7ca;border-radius:1.15rem;padding:1rem}
+#q{font-size:1.3rem;font-weight:800;margin:.2rem 0}#step{font-size:.85rem;color:#365e4c;font-weight:700}
+svg{display:block;width:100%;height:auto;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+button{font:inherit;font-weight:700;width:100%;min-height:48px;border:0;border-radius:.7rem;background:#245b47;color:#fff;cursor:pointer;margin-top:.6rem}
+button.sub2{background:#e6f0e7;color:#245b47}button:focus-visible,svg:focus-visible{outline:3px solid #3762ab;outline-offset:2px}
+#result{min-height:6rem;text-align:center;font-weight:700}#result b{font-size:1.6rem}
+li{margin:.2rem 0}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>めぶんりょう</h1><p class="sub">目だけを頼りに、ぴったりを狙う。全5問・500点満点（試作）</p>
+<section class="card" id="play">
+<div id="step"></div><div id="q"></div>
+<svg id="board" viewBox="0 0 320 260" tabindex="0" role="slider" aria-label="答えを動かす（左右の矢印キーでも動きます）" aria-valuemin="0" aria-valuemax="100"></svg>
+<div id="result" aria-live="polite"></div>
+<button id="go">決定</button>
+</section>
+<section class="card" id="end" hidden>
+<div id="total" style="font-size:1.6rem;font-weight:800"></div><ol id="list"></ol>
+<button id="copy" class="sub2">結果をコピー</button><button id="again">もう1回</button>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),svg=$('board');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+// value: angle = degrees 0..180, line and pie = percent 0..100
+const TYPES={
+ angle:{max:180,weight:6,make(){const t=rnd(20,160);return{target:t,text:t+'° を作ろう',unit:'°'}}},
+ line:{max:100,weight:8,make(){const [n,d]=pick([[1,3],[2,3],[1,5],[2,5],[3,5],[4,5],[1,6],[5,6],[2,7],[3,7],[5,7],[3,8],[5,8],[7,8],[4,9]]);return{target:n/d*100,text:'左から '+d+'分の'+n+' のところに印',unit:'%',label:d+'分の'+n}}},
+ pie:{max:100,weight:6,make(){const t=rnd(2,18)*5+pick([-2,0,3]);return{target:t,text:'円の '+t+'% をぬろう',unit:'%'}}}
+};
+let round,index,value,done,scores;
+function start(){round=['angle','line','pie','angle',pick(['line','pie'])].map(k=>({k,...TYPES[k].make()}));index=0;scores=[];$('end').hidden=true;$('play').hidden=false;ask()}
+function ask(){value=0;done=false;const q=round[index];$('step').textContent='第'+(index+1)+'問 / 5';$('q').textContent=q.text;$('result').textContent='図を指でなぞって合わせる';$('go').textContent='決定';draw()}
+const polar=(cx,cy,r,deg)=>{const a=deg*Math.PI/180;return[cx+r*Math.cos(a),cy-r*Math.sin(a)]};
+const ln=(x1,y1,x2,y2,c,w,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?' stroke-dasharray="7 7"':''}/>`;
+function wedge(p){ // clockwise from 12 o'clock
+ if(p<=0)return'';if(p>=100)return'<circle cx="160" cy="130" r="112" fill="#8cc4a8"/>';
+ const [x,y]=polar(160,130,112,90-p*3.6);return`<path d="M160 130V18A112 112 0 ${p>50?1:0} 1 ${x} ${y}Z" fill="#8cc4a8"/>`}
+function draw(){
+ const q=round[index],ans='#d4531f';let s='';
+ if(q.k==='angle'){
+  const [x,y]=polar(160,200,140,value);
+  s=ln(160,200,300,200,'#182723',5)+ln(160,200,x,y,'#245b47',5)+`<circle cx="${x}" cy="${y}" r="13" fill="#245b47"/><circle cx="160" cy="200" r="6" fill="#182723"/>`;
+  if(done){const [a,b]=polar(160,200,140,q.target);s+=ln(160,200,a,b,ans,4,true)}
+ }else if(q.k==='line'){
+  const x=20+value*2.8;
+  s=ln(20,130,300,130,'#182723',6)+ln(20,112,20,148,'#182723',4)+ln(300,112,300,148,'#182723',4)+ln(x,92,x,168,'#245b47',5)+`<circle cx="${x}" cy="92" r="13" fill="#245b47"/>`;
+  if(done)s+=ln(20+q.target*2.8,80,20+q.target*2.8,190,ans,4,true);
+ }else{
+  s='<circle cx="160" cy="130" r="112" fill="#eef2ec"/>'+wedge(value)+'<circle cx="160" cy="130" r="112" fill="none" stroke="#182723" stroke-width="3"/>';
+  const [x,y]=polar(160,130,112,90-value*3.6);s+=ln(160,130,160,18,'#182723',3)+ln(160,130,x,y,'#245b47',4)+`<circle cx="${x}" cy="${y}" r="13" fill="#245b47"/>`;
+  if(done){const [a,b]=polar(160,130,120,90-q.target*3.6);s+=ln(160,130,a,b,ans,4,true)}
+ }
+ svg.innerHTML=s;svg.setAttribute('aria-valuemax',TYPES[q.k].max);
+}
+function fromPointer(e){
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()),k=round[index].k;
+ if(k==='line')return clamp((p.x-20)/2.8,0,100);
+ if(k==='angle'){const d=Math.atan2(200-p.y,p.x-160)*180/Math.PI;return d<-90?180:clamp(d,0,180)}
+ let v=(Math.atan2(p.x-160,130-p.y)*180/Math.PI+360)%360/3.6;
+ // do not jump across 12 o'clock while dragging
+ if(dragging&&Math.abs(v-value)>50)v=value>50?100:0;
+ return v;
+}
+let dragging=false;
+svg.onpointerdown=e=>{if(done)return;value=fromPointer(e);dragging=true;svg.setPointerCapture(e.pointerId);draw()};
+svg.onpointermove=e=>{if(dragging&&!done){value=fromPointer(e);draw()}};
+svg.onpointerup=svg.onpointercancel=()=>{dragging=false};
+svg.onkeydown=e=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(!d||done)return;e.preventDefault();value=clamp(value+d,0,TYPES[round[index].k].max);draw()};
+const fmt=n=>Math.round(n*10)/10;
+$('go').onclick=()=>{
+ const q=round[index];
+ if(done){index++;if(index<5)ask();else finish();return}
+ done=true;const diff=Math.abs(value-q.target),score=Math.max(0,Math.round(100-diff*TYPES[q.k].weight));
+ scores.push({score,diff:fmt(diff),q});draw();
+ $('result').innerHTML=`<b>${score}点</b><br>あなた ${fmt(value)}${q.unit} ／ 正解 ${q.label?q.label+'（'+fmt(q.target)+'%）':fmt(q.target)+q.unit}（ずれ ${fmt(diff)}${q.unit}）`;
+ $('go').textContent=index<4?'次の問題':'結果を見る';
+};
+const sum=()=>scores.reduce((a,b)=>a+b.score,0);
+function finish(){
+ $('play').hidden=true;$('end').hidden=false;$('copy').textContent='結果をコピー';
+ $('total').textContent=sum()+' / 500点';
+ $('list').innerHTML=scores.map(r=>`<li>${r.q.text}：${r.score}点（ずれ ${r.diff}${r.q.unit}）</li>`).join('');
+}
+$('copy').onclick=async()=>{const t='めぶんりょう '+sum()+'/500点\n'+scores.map(r=>r.score>=90?'🟩':r.score>=60?'🟨':'⬜').join('');try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました'}catch{$('copy').textContent=t}};
+$('again').onclick=start;
+start();
+</script></body></html>
